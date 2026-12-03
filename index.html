@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Remix NEXT</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d0b4a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Remix NEXT">
+<style>html,body{margin:0;height:100%;background:#1d0b4a;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style></head>
+<body><!-- REMIX-NEXT-APP-1: separate installable app (own icon) that shows /remix-games/next/ -->
+<iframe id="f" allow="fullscreen; autoplay; screen-wake-lock; clipboard-write" allowfullscreen></iframe>
+<script>
+window.__rnxBip=null; addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); window.__rnxBip=e; });
+window.__rnxApp=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+document.getElementById('f').src='/remix-games/next/?wrap=1'+(window.__rnxApp?'&app=1':'');
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
